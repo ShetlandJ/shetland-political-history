@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteEssay from '../../components/NoteEssay.astro';
+import NoteTable from '../../components/NoteTable.astro';
+import { type Src, st, sn, bayanne } from '../../lib/notes';
+
+// Research note on the Estonian seaman who came ashore at Footabrough, Walls, on 25 June 1958.
+// Sources: Shetland Times and Shetland News (British Newspaper Archive), Hansard, Time, Bayanne,
+// searched 2026-12-28. The 1½ miles was read on the page images of both papers (the OCR is garbled).
+
+const hansard = (path: string) => `https://api.parliament.uk/historic-hansard/${path}`;
+const time = 'https://time.com/archive/6801005/great-britain-invasion/';
+const estonianWorld = 'https://estonianworld.com/life/the-day-the-soviets-invaded-britain-to-capture-an-estonian/';
+const phoneBox = 'https://desperatereader.blogspot.com/2020/02/phone-box-drama-with-russian-defectors.html';
+
+const st27Jun: Src = { label: 'ST 27 Jun 1958', href: st('19580627', 4, 57) };
+const st4Jul: Src = { label: 'ST 4 Jul 1958', href: st('19580704', 7, 90) };
+
+const timeline: { date: string; text: string; sources: Src[] }[] = [
+  { date: 'Wed 25 Jun, about 9pm', text: 'William Fraser and his son Willie are working in a field at Crookataing when a stranger comes over the hill, in shirt, trousers and shoes, his legs wet. He has walked 1½ miles from Footabrough, where he came ashore in a motor boat taken from the Russian ship. He speaks to them in broken German, and Willie, 27, knows a little.',
+    sources: [st27Jun, { label: 'SN 1 Jul 1958', href: sn('19580701', 1, 2) }] },
+  { date: 'That evening', text: 'The Frasers take him in and feed him, and Willie goes to the kiosk up the road to phone the police. The man says he wants to get to Sweden, where he knows other Estonians. He has a wife and a six-year-old daughter in Estonia.',
+    sources: [st27Jun, { label: 'SN 1 Jul 1958', href: sn('19580701', 1, 2) }] },
+  { date: 'The search', text: 'Between 20 and 30 Russians land at Footabrough and search the hills. They pass within fifty yards of the Frasers’ house but don’t call. James Thomson, coastguard watcher at Watsness, sees them come ashore and reports it to Lerwick.',
+    sources: [st27Jun, { label: 'SN 1 Jul 1958', href: sn('19580701', 1, 3) }] },
+  { date: 'At the doctor’s', text: 'Two of the searchers stop Christie Fraser, Braebister, on his tractor. He can’t understand them, so he takes them to the doctor’s house in Walls. Mrs Jessie Hepburn talks to them for over three hours with a Russian dictionary. They say they are frightened to go back to the ship without their comrade.',
+    sources: [st27Jun] },
+  { date: 'Thu 26 Jun, about 3am', text: 'The Estonian reaches Lerwick in police custody, having asked for political asylum. The Russians had gone back to their ships before the police got to Watsness.',
+    sources: [st27Jun] },
+  { date: 'Thu 26 Jun, forenoon', text: 'The Russian fishing vessel Tunec berths at Lerwick. The commodore and chief engineer of the fleet ask to see the “burgomaster”. At the Town Hall they meet Bailie R. B. Blance, the town clerk and the Deputy Chief Constable, John Johnston. They ask for the man back and are refused: any further contact must go through their Embassy.',
+    sources: [st27Jun, { label: 'SN 1 Jul 1958', href: sn('19580701', 1, 4) }] },
+  { date: 'Thu 26 Jun, afternoon', text: 'Jo Grimond, MP for Orkney and Shetland, raises it in the Commons. The Home Secretary, R. A. Butler, says the thirty Russians “landed illegally and they have now gone away”.',
+    sources: [{ label: 'Hansard 26 Jun 1958', href: hansard('commons/1958/jun/26/russian-trawler-shetland-refugee') }] },
+  { date: 'Thu 26 Jun, 8.30pm', text: 'He is put aboard the St Ninian with Sergeant Nicolson and locked in a second-class cabin. He spends Friday in the prison at Kirkwall, lands at Aberdeen early on Saturday, and is taken to Edinburgh, where he is questioned and held in Saughton prison.',
+    sources: [st4Jul] },
+  { date: 'Fri 27 – Mon 30 Jun', text: 'Two men from the Soviet Embassy, Drobnitsa and Vyslech (as printed), fly to Shetland. On Sunday they go out to the parent ship, the Ukraina, south of Sumburgh Head. In Lerwick they buy tea, sugar, Ordnance Survey maps and picture postcards, “but NOT of the Walls area!”',
+    sources: [st4Jul] },
+  { date: 'Sat 28 Jun', text: 'The Foreign Office’s protest to the Soviet Government over the landing is made public.',
+    sources: [st4Jul] },
+  { date: 'Early Jul', text: 'Willie Fraser, by now on front pages and television, gets letters from as far away as New Zealand. The Estonian World Council in New York thanks him for his “bold action”.',
+    sources: [{ label: 'ST 11 Jul 1958', href: st('19580711', 4, 50) }, { label: 'ST 11 Jul 1958 (cont.)', href: st('19580711', 4, 51) }] },
+  { date: '14 Jul', text: 'The Government says it has turned down a Soviet request for the man’s extradition.',
+    sources: [{ label: 'Hansard 14 Jul 1958', href: hansard('written_answers/1958/jul/14/russian-trawler-shetland-refugee') }, { label: 'ST 18 Jul 1958', href: st('19580718', 4, 43) }] },
+  { date: '17 Jul', text: 'The Home Office announces that he can stay in Britain.',
+    sources: [{ label: 'Hansard 17 Jul 1958', href: hansard('commons/1958/jul/17/esthonian-seaman-refuge') }] },
+  { date: 'Oct 1958', text: 'He writes to Mr Fraser. He is working in the English Midlands and “settling down nicely”. Mr Fraser won’t give out the address, in case it does him harm.',
+    sources: [{ label: 'ST 3 Oct 1958', href: st('19581003', 4, 54) }] },
+  { date: 'Aug 1960', text: 'Mr William Fraser, Crookataing, “the first man to meet the Estonian”, is among those presented to the Queen at Aith during her visit to Shetland.',
+    sources: [{ label: 'ST 12 Aug 1960', href: st('19600812', 6, 79) }] },
+];
+---
+<Base
+  title="The Estonian at Crookataing, Walls, 1958"
+  description="In June 1958 an Estonian seaman escaped from a Soviet fishing fleet off Walls, Shetland, and thirty Russians landed to look for him. The crofter who took him in was William Fraser of Crookataing."
+>
+  <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Shetland notes</div>
+
+  <h1>The Estonian at Crookataing, 1958</h1>
+
+  <NoteEssay>
+    <p>On the evening of 25 June 1958 an Estonian seaman escaped from a Soviet herring fleet lying off the west side of Shetland. He came ashore at Footabrough, Walls, and up to thirty Russians landed after him. He was taken in at the croft of <strong>Crookataing</strong> by <a href={bayanne('I59673')} target="_blank" rel="noopener"><strong>William Fraser</strong></a> (1897–1973) and his son <a href={bayanne('I59944')} target="_blank" rel="noopener"><strong>Willie</strong></a> (1930–2011). The Russians went away without him, and he was allowed to stay in Britain.</p>
+
+    <p>Some modern accounts call the crofter David Fraser. Every paper checked from the time calls him William or Willie.</p>
+
+    <p class="note">A side note on a Shetland story, separate from the political history on the rest of this site.</p>
+
+    <p>Most of what follows comes from the Shetland Times (ST) and the Shetland News (SN), through the British Newspaper Archive.</p>
+
+    <h2>Timeline</h2>
+  </NoteEssay>
+
+  <NoteTable headers={['Date', 'What happened', 'Source']} rows={timeline.map((r) => [{ text: r.date }, { html: r.text }, { sources: r.sources }])} />
+
+  <NoteEssay>
+    <h2>Notes</h2>
+
+    <ul>
+      <li><strong>William, not David.</strong> The Shetland Times, the Shetland News, the Press and Journal and <a href={time} target="_blank" rel="noopener">Time magazine</a> all name William or Willie Fraser in 1958. “David Fraser” is in an <a href={estonianWorld} target="_blank" rel="noopener">Estonian World article</a>, and no source from 1958 has been found for it.</li>
+      <li><strong>Which William Fraser.</strong> The father’s death notice reads “of Crookataing, Walls, William Slater, husband of Catherine Walterson” (<a href="https://www.britishnewspaperarchive.com/search-newspapers/results?keywords=fraser%20crookataing&newspaper=shetland%20times&startdate=1973-06-08&enddate=1973-06-08&exactdate=true" target="_blank" rel="noopener">ST 8 Jun 1973, p16</a>), which matches Bayanne. Their son William Archibald, born in November 1930, was 27 in June 1958, the age the papers give.</li>
+      <li><strong>The Estonian’s name.</strong> He told the Frasers he was Erich Klaup (printed at first as Klaub). The authorities then gave his name as Erich Teayn, and that is the one that stuck. After his letter of October 1958 the Shetland Times said Klaup was his true name.</li>
+      <li><strong>The kiosk.</strong> A <a href={phoneBox} target="_blank" rel="noopener">2020 blog post</a>, by a writer whose father later owned the house at Crookataing, identifies the phone box as the one on the road nearby.</li>
+      <li><strong>How many officers came to Lerwick.</strong> The Shetland papers’ first reports have two, the commodore and the chief engineer. Butler told the Commons it was three, and the Shetland Times itself said three on 11 July.</li>
+      <li><strong>His later life.</strong> Estonian World says he lived in Leicester and died there on 14 April 2016. That hasn’t been checked against another source.</li>
+    </ul>
+
+    <p>The Shetland Times looked back at the story 25 years on (<a href={st('19830701', 5, 54)} target="_blank" rel="noopener">ST 1 Jul 1983</a>).</p>
+
+    <p class="note">The newspaper links need a British Newspaper Archive subscription.</p>
+  </NoteEssay>
+</Base>
