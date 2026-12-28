@@ -13,6 +13,10 @@ const time = 'https://time.com/archive/6801005/great-britain-invasion/';
 const estonianWorld = 'https://estonianworld.com/life/the-day-the-soviets-invaded-britain-to-capture-an-estonian/';
 const phoneBox = 'https://desperatereader.blogspot.com/2020/02/phone-box-drama-with-russian-defectors.html';
 
+// House position read off the OS six-inch map (2nd ed., NLS), where Crookataing is named; matches the house on satellite imagery.
+const crookataing = 'https://www.google.com/maps/search/?api=1&query=60.21985,-1.60649';
+const kiosk = 'https://www.openstreetmap.org/node/13802218866';
+
 const st27Jun: Src = { label: 'ST 27 Jun 1958', href: st('19580627', 4, 57) };
 const st4Jul: Src = { label: 'ST 4 Jul 1958', href: st('19580704', 7, 90) };
 
@@ -58,7 +62,7 @@ const timeline: { date: string; text: string; sources: Src[] }[] = [
   <h1>The Estonian at Crookataing, 1958</h1>
 
   <NoteEssay>
-    <p>On the evening of 25 June 1958 an Estonian seaman escaped from a Soviet herring fleet lying off the west side of Shetland. He came ashore at Footabrough, Walls, and up to thirty Russians landed after him. He was taken in at the croft of <strong>Crookataing</strong> by <a href={bayanne('I59673')} target="_blank" rel="noopener"><strong>William Fraser</strong></a> (1897–1973) and his son <a href={bayanne('I59944')} target="_blank" rel="noopener"><strong>Willie</strong></a> (1930–2011). The Russians went away without him, and he was allowed to stay in Britain.</p>
+    <p>On the evening of 25 June 1958 an Estonian seaman escaped from a Soviet herring fleet lying off the west side of Shetland. He came ashore at Footabrough, Walls, and up to thirty Russians landed after him. He was taken in at the croft of <a href={crookataing} target="_blank" rel="noopener"><strong>Crookataing</strong></a> by <a href={bayanne('I59673')} target="_blank" rel="noopener"><strong>William Fraser</strong></a> (1897–1973) and his son <a href={bayanne('I59944')} target="_blank" rel="noopener"><strong>Willie</strong></a> (1930–2011). The Russians went away without him, and he was allowed to stay in Britain.</p>
 
     <p>Some modern accounts call the crofter David Fraser. Every paper checked from the time calls him William or Willie.</p>
 
@@ -78,7 +82,8 @@ const timeline: { date: string; text: string; sources: Src[] }[] = [
       <li><strong>William, not David.</strong> The Shetland Times, the Shetland News, the Press and Journal and <a href={time} target="_blank" rel="noopener">Time magazine</a> all name William or Willie Fraser in 1958. “David Fraser” is in an <a href={estonianWorld} target="_blank" rel="noopener">Estonian World article</a>, and no source from 1958 has been found for it.</li>
       <li><strong>Which William Fraser.</strong> The father’s death notice reads “of Crookataing, Walls, William Slater, husband of Catherine Walterson” (<a href="https://www.britishnewspaperarchive.com/search-newspapers/results?keywords=fraser%20crookataing&newspaper=shetland%20times&startdate=1973-06-08&enddate=1973-06-08&exactdate=true" target="_blank" rel="noopener">ST 8 Jun 1973, p16</a>), which matches Bayanne. Their son William Archibald, born in November 1930, was 27 in June 1958, the age the papers give.</li>
       <li><strong>The Estonian’s name.</strong> He told the Frasers he was Erich Klaup (printed at first as Klaub). The authorities then gave his name as Erich Teayn, and that is the one that stuck. After his letter of October 1958 the Shetland Times said Klaup was his true name.</li>
-      <li><strong>The kiosk.</strong> A <a href={phoneBox} target="_blank" rel="noopener">2020 blog post</a>, by a writer whose father later owned the house at Crookataing, identifies the phone box as the one on the road nearby.</li>
+      <li><strong>Where Crookataing is.</strong> The house stands above Lera Voe, south-west of the village of Walls (<a href={crookataing} target="_blank" rel="noopener">map</a>). It is named on the old Ordnance Survey six-inch map. Footabrough is about a mile and a half to the west.</li>
+      <li><strong>The kiosk.</strong> A <a href={phoneBox} target="_blank" rel="noopener">2020 blog post</a>, by a writer whose father later owned the house at Crookataing, identifies the phone box as the one on the road nearby, now mapped as the <a href={kiosk} target="_blank" rel="noopener">Leravoe Telephone Box</a>.</li>
       <li><strong>How many officers came to Lerwick.</strong> The Shetland papers’ first reports have two, the commodore and the chief engineer. Butler told the Commons it was three, and the Shetland Times itself said three on 11 July.</li>
       <li><strong>His later life.</strong> Estonian World says he lived in Leicester and died there on 14 April 2016. That hasn’t been checked against another source.</li>
     </ul>
